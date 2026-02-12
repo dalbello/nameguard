@@ -1,0 +1,9 @@
+django>=5.0,<6.0
+gunicorn
+psycopg2-binary
+whitenoise
+openai
+stripe
+django-unfold
+pillow
+python-dotenv

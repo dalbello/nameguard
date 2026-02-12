@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero -->
+<section class="gradient-bg text-white py-20">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <div class="text-6xl mb-4">🛡️</div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">AI Business Name Risk Scanner — $9</h1>
+        <p class="text-xl text-brand-200 mb-8 max-w-2xl mx-auto">Check trademark risks, domain availability, social handles & SEO collisions before you register your business name.</p>
+
+        {% if error %}
+        <div class="bg-red-500/20 border border-red-400 text-red-100 px-4 py-3 rounded-lg mb-6 max-w-xl mx-auto">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="{% url 'scan_name' %}" class="max-w-xl mx-auto">
+            {% csrf_token %}
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" name="business_name" placeholder="Enter your business name..." required
+                    class="flex-1 px-6 py-4 rounded-xl text-gray-900 text-lg focus:outline-none focus:ring-4 focus:ring-brand-300"
+                    maxlength="200">
+                <button type="submit" class="bg-white text-brand-800 font-bold px-8 py-4 rounded-xl text-lg hover:bg-brand-100 transition-colors shadow-lg">
+                    Scan Name →
+                </button>
+            </div>
+        </form>
+        <p class="text-brand-300 text-sm mt-4">Instant AI-powered analysis • Powered by GPT-4o • One-time payment</p>
+    </div>
+</section>
+
+<!-- Trust Signals -->
+<section class="py-6 bg-white border-b">
+    <div class="max-w-4xl mx-auto px-4 flex flex-wrap justify-center gap-8 text-gray-500 text-sm">
+        <span>✅ Powered by GPT-4o</span>
+        <span>⚡ Results in seconds</span>
+        <span>🔒 Secure payment via Stripe</span>
+        <span>📊 Comprehensive 5-point analysis</span>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-16">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">How It Works</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">1</div>
+                <h3 class="font-bold text-lg mb-2">Enter Your Name</h3>
+                <p class="text-gray-600">Type the business name you want to check</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">2</div>
+                <h3 class="font-bold text-lg mb-2">AI Analyzes Risk</h3>
+                <p class="text-gray-600">GPT-4o scans trademarks, domains, socials & SEO</p>
+            </div>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center text-3xl mx-auto mb-4">3</div>
+                <h3 class="font-bold text-lg mb-2">Get Your Report</h3>
+                <p class="text-gray-600">Instant Brand Risk Score (0-100) with details</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">What's In Your Report</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="flex gap-4">
+                <div class="text-3xl">⚖️</div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1">Trademark Risk Analysis</h3>
+                    <p class="text-gray-600">AI checks for similar existing trademarks and brands that could pose legal risks.</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="text-3xl">🌐</div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1">Domain Availability Signals</h3>
+                    <p class="text-gray-600">Check if .com and other domains are likely available, plus alternative suggestions.</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="text-3xl">📱</div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1">Social Handle Check</h3>
+                    <p class="text-gray-600">See which social media handles are likely available across major platforms.</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="text-3xl">🔍</div>
+                <div>
+                    <h3 class="font-bold text-lg mb-1">SEO Collision Scan</h3>
+                    <p class="text-gray-600">Discover if your name competes with established brands in search results.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section class="py-16">
+    <div class="max-w-md mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8">Simple Pricing</h2>
+        <div class="bg-white rounded-2xl shadow-xl p-8 border-2 border-brand-500">
+            <div class="text-5xl font-bold text-brand-600 mb-2">$9</div>
+            <p class="text-gray-500 mb-6">per report • one-time payment</p>
+            <ul class="text-left space-y-3 mb-8">
+                <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> Brand Risk Score (0-100)</li>
+                <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> Trademark risk analysis</li>
+                <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> Domain availability signals</li>
+                <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> Social handle check (5 platforms)</li>
+                <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> SEO collision scan</li>
+                <li class="flex items-center gap-2"><span class="text-brand-500">✓</span> Actionable recommendations</li>
+            </ul>
+            <a href="#" onclick="document.querySelector('input[name=business_name]').focus();window.scrollTo({top:0,behavior:'smooth'});return false;"
+               class="block w-full bg-brand-600 text-white font-bold py-3 rounded-xl hover:bg-brand-700 transition-colors">
+                Scan a Name Now →
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-16 bg-white">
+    <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Frequently Asked Questions</h2>
+        <div class="space-y-6">
+            <div>
+                <h3 class="font-bold text-lg text-gray-900">What does NameGuard AI do?</h3>
+                <p class="text-gray-600 mt-1">NameGuard AI uses GPT-4o to analyze your proposed business name across 5 dimensions: trademark risk, domain availability, social media handles, SEO collisions, and provides an overall Brand Risk Score from 0-100.</p>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg text-gray-900">Is this legal advice?</h3>
+                <p class="text-gray-600 mt-1">No. NameGuard AI provides AI-generated risk assessments to help inform your decision. For legal trademark advice, consult a qualified attorney.</p>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg text-gray-900">How accurate is the analysis?</h3>
+                <p class="text-gray-600 mt-1">Our AI analyzes known brands, common terms, and industry patterns. While highly informative, results are AI assessments and should be used as one input in your decision-making process.</p>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg text-gray-900">How fast do I get results?</h3>
+                <p class="text-gray-600 mt-1">Results are generated in seconds after payment. You'll see your full report immediately.</p>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg text-gray-900">What's included in the Brand Risk Score?</h3>
+                <p class="text-gray-600 mt-1">The score (0-100) combines trademark risk, domain availability, social handle availability, and SEO collision factors into a single easy-to-understand number. Lower is better.</p>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg text-gray-900">Can I scan multiple names?</h3>
+                <p class="text-gray-600 mt-1">Yes! Each scan is $9. We recommend scanning your top 2-3 name candidates to compare risk profiles.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "What does NameGuard AI do?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "NameGuard AI uses GPT-4o to analyze your proposed business name across 5 dimensions: trademark risk, domain availability, social media handles, SEO collisions, and provides an overall Brand Risk Score from 0-100."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is this legal advice?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. NameGuard AI provides AI-generated risk assessments to help inform your decision. For legal trademark advice, consult a qualified attorney."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How accurate is the analysis?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our AI analyzes known brands, common terms, and industry patterns. While highly informative, results are AI assessments and should be used as one input in your decision-making process."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How fast do I get results?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Results are generated in seconds after payment. You'll see your full report immediately."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "What's included in the Brand Risk Score?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The score (0-100) combines trademark risk, domain availability, social handle availability, and SEO collision factors into a single easy-to-understand number. Lower is better."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can I scan multiple names?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! Each scan is $9. We recommend scanning your top 2-3 name candidates to compare risk profiles."
+            }
+        }
+    ]
+}
+</script>
+{% endblock %}

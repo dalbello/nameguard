@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}NameGuard Report: {{ report.business_name }}{% endblock %}
+
+{% block content %}
+<div class="gradient-bg text-white py-12">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+        <h1 class="text-3xl font-bold mb-2">🛡️ NameGuard Report</h1>
+        <p class="text-2xl text-brand-200">{{ report.business_name }}</p>
+    </div>
+</div>
+
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <!-- Overall Score -->
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 text-center">
+        <h2 class="text-xl font-semibold text-gray-500 mb-2">Brand Risk Score</h2>
+        <div class="text-7xl font-bold mb-2 {% if report.brand_risk_score <= 30 %}text-green-500{% elif report.brand_risk_score <= 60 %}text-yellow-500{% elif report.brand_risk_score <= 80 %}text-orange-500{% else %}text-red-500{% endif %}">
+            {{ report.brand_risk_score }}
+        </div>
+        <p class="text-gray-400 text-sm">out of 100 (lower is better)</p>
+        <p class="text-gray-700 mt-4 max-w-2xl mx-auto">{{ report.summary }}</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+        <!-- Trademark Risk -->
+        <div class="bg-white rounded-xl shadow p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-2xl">⚖️</span>
+                <h3 class="text-lg font-bold">Trademark Risk</h3>
+                <span class="ml-auto px-3 py-1 rounded-full text-sm font-bold
+                    {% if report.trademark_risk.risk_level == 'Low' %}bg-green-100 text-green-700
+                    {% elif report.trademark_risk.risk_level == 'Medium' %}bg-yellow-100 text-yellow-700
+                    {% elif report.trademark_risk.risk_level == 'High' %}bg-orange-100 text-orange-700
+                    {% else %}bg-red-100 text-red-700{% endif %}">
+                    {{ report.trademark_risk.risk_level|default:"N/A" }}
+                </span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">{{ report.trademark_risk.analysis }}</p>
+            {% if report.trademark_risk.existing_trademarks %}
+            <div class="mt-3">
+                <p class="text-xs font-bold text-gray-400 uppercase mb-1">Similar Trademarks Found</p>
+                <div class="flex flex-wrap gap-1">
+                    {% for tm in report.trademark_risk.existing_trademarks %}
+                    <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">{{ tm }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Domain Availability -->
+        <div class="bg-white rounded-xl shadow p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-2xl">🌐</span>
+                <h3 class="text-lg font-bold">Domain Availability</h3>
+                <span class="ml-auto px-3 py-1 rounded-full text-sm font-bold
+                    {% if report.domain_availability.score <= 30 %}bg-green-100 text-green-700
+                    {% elif report.domain_availability.score <= 60 %}bg-yellow-100 text-yellow-700
+                    {% else %}bg-red-100 text-red-700{% endif %}">
+                    Score: {{ report.domain_availability.score|default:"N/A" }}
+                </span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">{{ report.domain_availability.analysis }}</p>
+            {% if report.domain_availability.suggested_domains %}
+            <div class="mt-3">
+                <p class="text-xs font-bold text-gray-400 uppercase mb-1">Suggested Domains</p>
+                <div class="flex flex-wrap gap-1">
+                    {% for domain in report.domain_availability.suggested_domains %}
+                    <span class="bg-brand-50 text-brand-700 px-2 py-1 rounded text-xs">{{ domain }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Social Handles -->
+        <div class="bg-white rounded-xl shadow p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-2xl">📱</span>
+                <h3 class="text-lg font-bold">Social Handles</h3>
+                <span class="ml-auto px-3 py-1 rounded-full text-sm font-bold
+                    {% if report.social_handles.score <= 30 %}bg-green-100 text-green-700
+                    {% elif report.social_handles.score <= 60 %}bg-yellow-100 text-yellow-700
+                    {% else %}bg-red-100 text-red-700{% endif %}">
+                    Score: {{ report.social_handles.score|default:"N/A" }}
+                </span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">{{ report.social_handles.analysis }}</p>
+            {% if report.social_handles.likely_available %}
+            <div class="mt-3">
+                <p class="text-xs font-bold text-gray-400 uppercase mb-1">Likely Available</p>
+                <div class="flex flex-wrap gap-1">
+                    {% for p in report.social_handles.likely_available %}
+                    <span class="bg-green-50 text-green-700 px-2 py-1 rounded text-xs">✓ {{ p }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            {% if report.social_handles.likely_taken %}
+            <div class="mt-2">
+                <p class="text-xs font-bold text-gray-400 uppercase mb-1">Likely Taken</p>
+                <div class="flex flex-wrap gap-1">
+                    {% for p in report.social_handles.likely_taken %}
+                    <span class="bg-red-50 text-red-700 px-2 py-1 rounded text-xs">✗ {{ p }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- SEO Collision -->
+        <div class="bg-white rounded-xl shadow p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="text-2xl">🔍</span>
+                <h3 class="text-lg font-bold">SEO Collision</h3>
+                <span class="ml-auto px-3 py-1 rounded-full text-sm font-bold
+                    {% if report.seo_collision.search_difficulty == 'Easy' %}bg-green-100 text-green-700
+                    {% elif report.seo_collision.search_difficulty == 'Moderate' %}bg-yellow-100 text-yellow-700
+                    {% elif report.seo_collision.search_difficulty == 'Hard' %}bg-orange-100 text-orange-700
+                    {% else %}bg-red-100 text-red-700{% endif %}">
+                    {{ report.seo_collision.search_difficulty|default:"N/A" }}
+                </span>
+            </div>
+            <p class="text-gray-600 text-sm mb-3">{{ report.seo_collision.analysis }}</p>
+            {% if report.seo_collision.competing_terms %}
+            <div class="mt-3">
+                <p class="text-xs font-bold text-gray-400 uppercase mb-1">Competing Terms</p>
+                <div class="flex flex-wrap gap-1">
+                    {% for term in report.seo_collision.competing_terms %}
+                    <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">{{ term }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    {% if report.raw_analysis.recommendations %}
+    <div class="bg-white rounded-xl shadow p-6 mt-6">
+        <h3 class="text-lg font-bold mb-4">💡 Recommendations</h3>
+        <ul class="space-y-2">
+            {% for rec in report.raw_analysis.recommendations %}
+            <li class="flex items-start gap-2">
+                <span class="text-brand-500 mt-1">→</span>
+                <span class="text-gray-700">{{ rec }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="text-center mt-8">
+        <a href="{% url 'home' %}" class="inline-block bg-brand-600 text-white font-bold px-8 py-3 rounded-xl hover:bg-brand-700 transition-colors">
+            Scan Another Name →
+        </a>
+    </div>
+</div>
+{% endblock %}

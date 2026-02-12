@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NameGuard AI — Business Name Risk Scanner{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}AI-powered business name risk scanner. Check trademark risks, domain availability, social handles & SEO collisions before you register. $9 per report.{% endblock %}">
+    <link rel="canonical" href="https://nameguard.tinyship.ai{% block canonical %}{% endblock %}">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="{% block og_title %}NameGuard AI — Business Name Risk Scanner{% endblock %}">
+    <meta property="og:description" content="AI-powered business name risk scanner. Check trademark risks, domain availability, social handles & SEO collisions. $9 per report.">
+    <meta property="og:image" content="https://nameguard.tinyship.ai{% static 'img/og-image.png' %}">
+    <meta property="og:url" content="https://nameguard.tinyship.ai/">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NameGuard AI — Business Name Risk Scanner">
+    <meta name="twitter:description" content="AI-powered business name risk scanner. $9 per report.">
+    <meta name="twitter:image" content="https://nameguard.tinyship.ai{% static 'img/og-image.png' %}">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac', 400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d', 800: '#166534', 900: '#14532d' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #14532d 0%, #166534 30%, #15803d 60%, #16a34a 100%); }
+    </style>
+
+    <!-- Umami Analytics -->
+    <script defer src="https://umami.tinyship.ai/script.js" data-website-id="c19b4a2e-77fd-4a4a-bb87-09e4f51ad9c2"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    {% block content %}{% endblock %}
+
+    <footer class="bg-gray-900 text-gray-400 py-8 mt-16">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p class="text-sm">© 2025 NameGuard AI — A <a href="https://tinyship.ai" class="text-brand-400 hover:text-brand-300">Tinyship</a> product</p>
+            <p class="text-xs mt-2">Powered by GPT-4o. Results are AI-generated assessments, not legal advice.</p>
+        </div>
+    </footer>
+</body>
+</html>
